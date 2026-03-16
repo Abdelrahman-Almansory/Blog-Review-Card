@@ -1,0 +1,175 @@
+:root {
+  --yellow: hsl(47, 88%, 63%);
+  --white: hsl(0, 0%, 100%);
+  --light-gray: hsl(0, 0%, 42%);
+  --dark-gray: hsl(0, 0%, 7%);
+
+  --font-size: 16px;
+
+  --fw-med: 500;
+  --fw-bold: 800;
+
+  --ff-sans: "Figtree", sans-serif;
+}
+
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+*:not(dialog) {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 4. Add accessible line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+  isolation: isolate;
+}
+
+body {
+  font-family: var(--ff-sans);
+  background-color: var(--yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100dvh;
+}
+
+.card-container {
+  padding: 20px;
+  background-color: var(--white);
+  margin: 25px;
+  border-radius: 17px;
+  border: 2px solid var(--dark-gray);
+  max-width: 310px;
+  box-shadow: 7px 7px 0 var(--dark-gray);
+  transition: all 0.2s ease;
+}
+
+.card-container:hover {
+  box-shadow: 10px 10px 0;
+}
+
+.card-image-container {
+  margin-bottom: 20px;
+  height: 180px;
+
+  .card-image {
+    border-radius: 10px;
+    object-fit: contain;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.status-text {
+  background-color: var(--yellow);
+  display: inline;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: var(--fw-bold);
+  border-radius: 4px;
+}
+
+.date-text {
+  font-size: 12px;
+
+  color: var(--light-gray);
+  font-weight: var(--fw-med);
+  margin: 12px 0;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+}
+
+.card-title:hover {
+  color: var(--yellow);
+}
+
+.description-text {
+  color: var(--light-gray);
+  font-weight: var(--fw-med);
+  line-height: 1.2;
+  font-size: 14px;
+  margin: 12px 0;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+footer img {
+  width: 30px;
+}
+
+footer p {
+  font-size: 14px;
+  font-weight: var(--fw-bold);
+}
